@@ -9,14 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Release tag (e.g. v1.1)'
+        description: 'Release tag (e.g. latest or v1.1)'
         required: false
-        default: 'v1.1'
-      publish_release:
-        description: 'Publish APK to GitHub Releases'
-        type: boolean
-        required: false
-        default: true
+        default: 'latest'
 
 permissions:
   contents: write
@@ -71,15 +66,21 @@ jobs:
         run: |
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             TAG="${GITHUB_REF#refs/tags/}"
-          elif [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" && -n "${{ inputs.release_tag }}" ]]; then
+            APK_NAME="TapLock-${TAG}.apk"
+            TITLE="TapLock ${TAG}"
+          elif [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" && -n "${{ inputs.release_tag }}" && "${{ inputs.release_tag }}" != "latest" ]]; then
             TAG="${{ inputs.release_tag }}"
+            APK_NAME="TapLock-${TAG}.apk"
+            TITLE="TapLock ${TAG}"
           else
-            TAG="v1.1-build-${GITHUB_RUN_NUMBER}"
+            TAG="latest"
+            APK_NAME="TapLock.apk"
+            TITLE="TapLock (Latest)"
           fi
-          APK_NAME="TapLock-${TAG}.apk"
           cp app/build/outputs/apk/debug/app-debug.apk "${APK_NAME}"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+          echo "title=${TITLE}" >> "$GITHUB_OUTPUT"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -88,16 +89,16 @@ jobs:
           path: ${{ steps.apk.outputs.apk_name }}
 
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.publish_release)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${{ steps.apk.outputs.tag }}"
           APK="${{ steps.apk.outputs.apk_name }}"
+          TITLE="${{ steps.apk.outputs.title }}"
           NOTES=$(cat <<'EOF'
           ### Install TapLock on Android / Pixel
 
-          1. Download **`TapLock-*.apk`** below and open it on your phone (allow **Install unknown apps** for your browser once if prompted).
+          1. Download **`TapLock.apk`** below and open it on your phone (allow **Install unknown apps** for your browser once if prompted).
           2. Open **TapLock** and tap **Open App Info** → **⋮** (top right) → **Allow restricted settings**.
           3. Go back to **TapLock**, tap **Open Accessibility Settings**, and turn on **TapLock**.
           4. Tap **Pin Widget to Home** (or long-press your home screen → **Widgets** → **TapLock**) and resize the invisible zone over any open wallpaper area.
@@ -106,8 +107,10 @@ jobs:
           )
           if gh release view "${TAG}" >/dev/null 2>&1; then
             gh release upload "${TAG}" "${APK}" --clobber
+            gh release edit "${TAG}" --title "${TITLE}" --notes "${NOTES}" --latest
           else
             gh release create "${TAG}" "${APK}" \
-              --title "TapLock ${TAG}" \
-              --notes "${NOTES}"
+              --title "${TITLE}" \
+              --notes "${NOTES}" \
+              --latest
           fi
