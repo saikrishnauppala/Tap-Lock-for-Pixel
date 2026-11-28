@@ -19,7 +19,7 @@
     <string name="setup_banner_title">Enable Instant Lock Service</string>
     <string name="setup_accessibility_desc">Turn on TapLock in Accessibility Settings to lock instantly with fingerprint and face unlock working normally. Zero screen content is read.</string>
     <string name="action_open_accessibility">Open Accessibility Settings</string>
-    <string name="restricted_settings_hint">If TapLock is grayed out on Pixel: tap App Info → ⋮ (top right) → Allow restricted settings.</string>
+    <string name="restricted_settings_hint">Grayed out as \"Restricted setting\"? Tap it once, then tap Open App Info below → scroll to the bottom (or tap ⋮ top right) → Allow restricted settings.</string>
     <string name="action_open_app_info">Open App Info</string>
     <string name="action_manage_accessibility">Manage Accessibility Service</string>
 

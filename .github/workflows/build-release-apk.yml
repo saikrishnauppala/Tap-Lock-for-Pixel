@@ -98,9 +98,13 @@ jobs:
           NOTES=$(cat <<'EOF'
           ### Install TapLock on Android / Pixel
 
-          1. Download **`TapLock.apk`** below and open it on your phone (allow **Install unknown apps** for your browser once if prompted).
-          2. Open **TapLock** and tap **Open App Info** → **⋮** (top right) → **Allow restricted settings**.
-          3. Go back to **TapLock**, tap **Open Accessibility Settings**, and turn on **TapLock**.
+          1. Download **`TapLock.apk`** below and tap it to install (allow **Install unknown apps** for your browser once if prompted).
+          2. Open **TapLock** and tap **Open Accessibility Settings** → **TapLock**.
+          3. **If the toggle is grayed out ("Restricted setting"):**
+             - Tap the grayed-out toggle once so Android reveals the unlock option.
+             - Return to **TapLock** and tap **Open App Info** (or go to **Settings → Apps → See all apps → TapLock**).
+             - Scroll down to the bottom of **App info** and turn on **Allow restricted settings** *(or tap **⋮** in the top right → **Allow restricted settings** on older Android versions)*, then confirm with your fingerprint or PIN.
+             - Go back to **TapLock** → **Open Accessibility Settings** → **TapLock** and turn **Use TapLock** on.
           4. Tap **Pin Widget to Home** (or long-press your home screen → **Widgets** → **TapLock**) and resize the invisible zone over any open wallpaper area.
           5. **Double-tap** the zone anytime to lock your display (single taps do nothing, and fingerprint/face unlock keep working normally).
           EOF
