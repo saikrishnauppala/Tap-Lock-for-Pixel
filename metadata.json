@@ -1,0 +1,6 @@
+{
+  "name": "TapLock",
+  "description": "Lock your Pixel screen without using the physical power button via an invisible double-tap home screen widget.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

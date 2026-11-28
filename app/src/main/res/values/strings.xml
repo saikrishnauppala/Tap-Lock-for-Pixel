@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TapLock</string>
+    <string name="app_tagline">Double-tap home widget to lock</string>
+
+    <!-- Accessibility Lock Service -->
+    <string name="accessibility_service_summary">Locks your display on widget double-tap (keeps fingerprint &amp; face unlock)</string>
+    <string name="accessibility_service_description">TapLock uses Android\'s Lock Screen action solely to turn off your display when you double-tap the home screen widget, keeping fingerprint and face unlock working normally. It cannot read screen content and listens to no events.</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Double-Tap Lock</string>
+    <string name="widget_description">Resizable home-screen zone. Double-tap to turn off the display; single taps do nothing.</string>
+    <string name="widget_hint_double_tap">Double tap</string>
+    <string name="widget_content_description">Double-tap zone to lock screen</string>
+
+    <!-- Status & Setup -->
+    <string name="status_ready">Active</string>
+    <string name="status_setup_required">Setup Needed</string>
+    <string name="setup_banner_title">Enable Instant Lock Service</string>
+    <string name="setup_accessibility_desc">Turn on TapLock in Accessibility Settings to lock instantly with fingerprint and face unlock working normally. Zero screen content is read.</string>
+    <string name="action_open_accessibility">Open Accessibility Settings</string>
+    <string name="restricted_settings_hint">If TapLock is grayed out on Pixel: tap App Info → ⋮ (top right) → Allow restricted settings.</string>
+    <string name="action_open_app_info">Open App Info</string>
+    <string name="action_manage_accessibility">Manage Accessibility Service</string>
+
+    <!-- Widget Card -->
+    <string name="widget_card_title">Home Screen Widget</string>
+    <string name="widget_card_desc">Place an invisible double-tap zone anywhere on your Pixel wallpaper. Single taps do nothing.</string>
+    <string name="widget_style_invisible">Invisible Zone</string>
+    <string name="widget_style_glass">Glass Pill</string>
+    <string name="widget_style_dot">Minimal Dot</string>
+    <string name="widget_preview_invisible_label">Invisible Double-Tap Zone</string>
+    <string name="widget_pin_button">Pin Widget to Home</string>
+
+    <!-- Preferences -->
+    <string name="settings_speed_title">Double-Tap Window</string>
+    <string name="speed_fast">250 ms</string>
+    <string name="speed_balanced">400 ms</string>
+    <string name="speed_relaxed">600 ms</string>
+    <string name="settings_haptics_title">Haptic Feedback</string>
+    <string name="settings_haptics_subtitle">Subtle vibration when double-tap locks</string>
+    <string name="settings_dynamic_color_title">Material You Colors</string>
+    <string name="settings_dynamic_color_subtitle">Match your Pixel wallpaper</string>
+
+    <!-- Feedback Messages -->
+    <string name="msg_widget_pin_requested">Choose where to place the Double-Tap Lock widget on your home screen.</string>
+    <string name="msg_widget_pin_manual">Long-press your Pixel home screen → Widgets → TapLock to add the double-tap zone.</string>
+    <string name="msg_service_required_toast">Turn on TapLock in Accessibility Settings first</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_status_icon">Lock service status icon</string>
+</resources>
